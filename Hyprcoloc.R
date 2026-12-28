@@ -69,7 +69,7 @@ for (eqtl_file in eqtl_files) {
     betas,
     ses,
     trait.names = colnames(betas),
-    snp.id=common_MarkerIDs
+    snp.id = common_MarkerIDs
   )
   
   if (!is.null(result$results) && nrow(result$results) > 0) {
