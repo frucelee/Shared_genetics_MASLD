@@ -44,9 +44,9 @@ for (eqtl_file in eqtl_files) {
     next
   }
   
-  gwas1_sub <- gwas1[MarkerID %in% common_MarkerIDs][order(MarkerID)]
-  gwas2_sub <- gwas2[MarkerID %in% common_MarkerIDs][order(MarkerID)]
-  eqtl_sub  <- eqtl[MarkerID %in% common_MarkerIDs][order(MarkerID)]
+  gwas1_sub <- gwas1[match(common_MarkerIDs, MarkerID)]
+  gwas2_sub <- gwas2[match(common_MarkerIDs, MarkerID)]
+  eqtl_sub  <- eqtl[match(common_MarkerIDs, MarkerID)]
   
   betas <- cbind(
     GCST90728570 = gwas1_sub$beta_gwas1,
