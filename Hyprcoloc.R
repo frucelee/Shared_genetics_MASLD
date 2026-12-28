@@ -43,7 +43,7 @@ for (eqtl_file in eqtl_files) {
     warning("file ", basename(eqtl_file), " no common MarkerID，skip")
     next
   }
-  
+  #
   gwas1_sub <- gwas1[match(common_MarkerIDs, MarkerID)]
   gwas2_sub <- gwas2[match(common_MarkerIDs, MarkerID)]
   eqtl_sub  <- eqtl[match(common_MarkerIDs, MarkerID)]
