@@ -72,6 +72,7 @@ for (eqtl_file in eqtl_files) {
     trait.names = colnames(betas),
     snp.id = common_MarkerIDs
   )
+  #95% CB
   #credible_sets <- cred.sets(result, value = 0.95)
   #credible_sets
   if (!is.null(result$results) && nrow(result$results) > 0) {
