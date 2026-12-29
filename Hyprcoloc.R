@@ -64,14 +64,16 @@ for (eqtl_file in eqtl_files) {
   
   betas <- as.matrix(betas)
   ses  <- as.matrix(ses)
-  
+  rownames(betas)<-common_MarkerIDs
+  rownames(ses)<-common_MarkerIDs
   result <- hyprcoloc(
     betas,
     ses,
     trait.names = colnames(betas),
     snp.id = common_MarkerIDs
   )
-  
+  #credible_sets <- cred.sets(result, value = 0.95)
+  #credible_sets
   if (!is.null(result$results) && nrow(result$results) > 0) {
     result_df <- as.data.frame(result$results)
     result_df$ID <- basename(eqtl_file)  
